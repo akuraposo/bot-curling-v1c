@@ -204,7 +204,7 @@ function drawAimGuide(ctx, G) {
   if (end) {
     ctx.strokeStyle = shot.colour; ctx.lineWidth = 3.5;
     ctx.beginPath(); ctx.arc(end.x, end.y, 17, 0, Math.PI * 2); ctx.stroke();
-    text(ctx, shot.name, end.x, end.y - 32, 22, shot.colour, 'center');
+    text(ctx, shot.name, end.x, Math.max(76, end.y - 32), 22, shot.colour, 'center');
   }
   // Power bar beside the hack
   const bx = SHEET.buttonX + 120, by = SHEET.hackY - 150;
@@ -286,7 +286,8 @@ function drawLeftPanel(ctx, G) {
     text(ctx, s.key + '  ' + s.name, 72, y, 22, i === G.shotIdx ? '#ffffff' : PALETTE.muted, 'left');
     if (i === G.shotIdx) text(ctx, '◀', 318, y, 20, s.colour, 'center');
   });
-  wrapText(ctx, SHOT_TYPES[G.shotIdx].hint, 180, 668, 296, 18, PALETTE.cream, 23, 'center');
+  wrapText(ctx, SHOT_TYPES[G.shotIdx].hint, 180, 660, 296, 18, PALETTE.cream, 23, 'center');
+  text(ctx, 'Sweep-combo timing · festival weather', 180, 706, 16, PALETTE.muted, 'center');
   text(ctx, 'M mode · D drills · H help · R restart', 180, 736, 16, PALETTE.muted, 'center');
 }
 
@@ -295,9 +296,9 @@ function drawRightPanel(ctx, G) {
   const mode = BONSPIEL_MODES[G.modeIdx];
   text(ctx, 'SCOREBOARD', 1100, 88, 26, PALETTE.cream, 'center');
   // End-by-end grid
-  const gx = 952, gy = 112, cw = 30;
+  const gx = 950, gy = 112, cw = 29;
   text(ctx, '', gx, gy, 18, PALETTE.muted, 'center');
-  for (let e = 0; e < mode.ends; e++) text(ctx, String(e + 1), gx + 72 + e * cw, gy, 18, PALETTE.muted, 'center');
+  for (let e = 0; e < mode.ends; e++) text(ctx, String(e + 1), gx + 80 + e * cw, gy, 18, PALETTE.muted, 'center');
   const rows = [['EMBER', 'ember', PALETTE.ember], ['CYAN', 'cyan', PALETTE.cyan]];
   rows.forEach(([label, team, col], r) => {
     const y = gy + 34 + r * 38;
@@ -305,7 +306,7 @@ function drawRightPanel(ctx, G) {
     for (let e = 0; e < mode.ends; e++) {
       const rec = G.endScores[e];
       const v = rec ? (rec.team === team ? rec.points : 0) : (e + 1 === G.end ? '·' : '');
-      text(ctx, String(v), gx + 72 + e * cw, y, 21, rec && rec.team === team ? PALETTE.gold : PALETTE.cream, 'center');
+      text(ctx, String(v), gx + 80 + e * cw, y, 21, rec && rec.team === team ? PALETTE.gold : PALETTE.cream, 'center');
     }
   });
   text(ctx, 'TOTAL   ' + G.score.ember + ' – ' + G.score.cyan, 1100, gy + 122, 30, PALETTE.gold, 'center');
@@ -346,7 +347,7 @@ function drawDrillsOverlay(ctx, G) {
     const y = 128 + i * 47;
     if (i === G.drillIdx) { ctx.fillStyle = 'rgba(255,209,102,0.16)'; rr(ctx, 26, y - 20, 308, 42, 9); ctx.fill(); }
     const stars = G.drillStars[d.id] || 0;
-    text(ctx, (i + 1) + '. ' + d.name, 40, y, 20, i === G.drillIdx ? '#ffffff' : PALETTE.cream, 'left');
+    text(ctx, (i + 1) + '. ' + d.name, 40, y, 18, i === G.drillIdx ? '#ffffff' : PALETTE.cream, 'left');
     text(ctx, '★★★'.slice(0, stars) + '☆☆☆'.slice(0, 3 - stars), 322, y, 20, PALETTE.gold, 'right');
   });
   text(ctx, '↑↓ choose · Enter play · D back', 180, 724, 18, PALETTE.muted, 'center');
@@ -357,7 +358,7 @@ function drawDrillsOverlay(ctx, G) {
     const y = 132 + i * 74;
     if (i === G.modeIdx) { ctx.fillStyle = 'rgba(255,255,255,0.09)'; rr(ctx, 950, y - 26, 300, 64, 10); ctx.fill(); }
     text(ctx, m.name, 1100, y - 8, 23, i === G.modeIdx ? PALETTE.gold : PALETTE.cream, 'center');
-    text(ctx, m.blurb, 1100, y + 18, 16, PALETTE.muted, 'center');
+    text(ctx, m.blurb, 1100, y + 18, 14, PALETTE.muted, 'center');
   });
   const d = CHALLENGE_DRILLS[G.drillIdx];
   text(ctx, 'DRILL: ' + d.name.toUpperCase(), 1100, 378, 22, PALETTE.gold, 'center');
@@ -366,7 +367,7 @@ function drawDrillsOverlay(ctx, G) {
   const board = G.leaderboard.slice(0, 6);
   if (!board.length) text(ctx, 'No drill scores yet — be first!', 1100, 540, 18, PALETTE.muted, 'center');
   board.forEach((row, i) => {
-    text(ctx, (i + 1) + '. ' + row.name, 966, 540 + i * 32, 19, PALETTE.cream, 'left');
+    text(ctx, (i + 1) + '. ' + row.name, 966, 540 + i * 32, 17, PALETTE.cream, 'left');
     text(ctx, row.stars + '★  ' + row.points + ' pts', 1234, 540 + i * 32, 19, PALETTE.gold, 'right');
   });
   text(ctx, 'TOTAL STARS ' + G.totalStars() + '/36', 1100, 726, 22, PALETTE.gold, 'center');
