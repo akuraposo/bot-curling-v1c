@@ -5,8 +5,9 @@
    under the menu. Everything is created lazily after a user gesture. */
 
 const BonfireAudio = (() => {
-  let ctx = null, master = null, rumble = null, rumbleGain = null, muted = false;
+  let ctx = null, master = null, rumble = null, rumbleGain = null, muted = false, unlocked = false;
   function ensure() {
+    if (!unlocked) return false; // never create AudioContext before a user gesture
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return true; }
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return false;
@@ -52,7 +53,7 @@ const BonfireAudio = (() => {
     src.connect(f); f.connect(g); g.connect(master); src.start();
   }
   return {
-    unlock() { ensure(); },
+    unlock() { unlocked = true; ensure(); },
     toggleMute() { muted = !muted; if (master) master.gain.value = muted ? 0 : 0.5; return muted; },
     get muted() { return muted; },
     deliver() { noiseBurst(0.25, 900, 0.12, 'lowpass'); blip(190, 0.18, 'triangle', 0.10, 120); },
