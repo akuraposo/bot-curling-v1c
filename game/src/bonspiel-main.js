@@ -429,8 +429,8 @@ function setupShotScene(n) {
     placeStone('ember', B - 44, H + 38);
     placeStone('cyan', B - 78, H - 66);
     placeStone('ember', B + 88, H + 66);
-    placeStone('cyan', B + 6, H + 128);
-    const hero = placeStone('ember', B - 12, H + 196, true, true);
+    placeStone('cyan', B + 96, H + 118);
+    const hero = placeStone('ember', B - 16, H + 176, true, true);
     G.countingIds = [];
     G.message = 'END 6 · hammer EMBER · drag & release, then sweep the combo!';
     setBanner('', '', 0); G.banner = '';

@@ -139,7 +139,7 @@ function drawSheet(ctx, G) {
   }
   ctx.strokeStyle = 'rgba(11,14,20,0.55)'; ctx.lineWidth = 2.5;
   for (const [r] of rings) { ctx.beginPath(); ctx.arc(buttonX, buttonY, r, 0, Math.PI * 2); ctx.stroke(); }
-  text(ctx, 'BUTTON', buttonX, buttonY + SHEET.houseR + 20, 19, PALETTE.cream, 'center');
+  text(ctx, 'BUTTON →', buttonX - 178, buttonY, 19, PALETTE.cream, 'center');
   // Hack
   ctx.fillStyle = '#3a2c1e'; rr(ctx, buttonX - 34, hackY + 8, 68, 13, 5); ctx.fill();
   ctx.strokeStyle = PALETTE.gold; ctx.lineWidth = 2; rr(ctx, buttonX - 34, hackY + 8, 68, 13, 5); ctx.stroke();
@@ -194,10 +194,10 @@ function drawAimGuide(ctx, G) {
   const vx = Math.sin(G.aim.angle) * speed, vy = -Math.cos(G.aim.angle) * speed;
   const pts = predictPath(SHEET.buttonX, SHEET.hackY, vx, vy, G.curl, G.weather);
   pts.forEach((p, i) => {
-    if (i % 2) return;
+    if (i % 1) return;
     ctx.fillStyle = shot.colour;
     ctx.globalAlpha = 0.95 - i / (pts.length + 4) * 0.55;
-    ctx.beginPath(); ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(p.x, p.y, 6.5, 0, Math.PI * 2); ctx.fill();
   });
   ctx.globalAlpha = 1;
   const end = pts[pts.length - 1];
@@ -227,7 +227,7 @@ function drawAimGuide(ctx, G) {
 
 function drawSweepMeter(ctx, G) {
   if (G.phase !== 'slide' || G.turn !== 'ember') return;
-  const x = SHEET.buttonX - 210, y = 700, w = 420, h = 34;
+  const x = SHEET.buttonX - 210, y = 664, w = 420, h = 34;
   ctx.fillStyle = 'rgba(11,14,20,0.82)'; rr(ctx, x - 14, y - 52, w + 28, 104, 14); ctx.fill();
   ctx.strokeStyle = PALETTE.gold; ctx.lineWidth = 2.5; rr(ctx, x - 14, y - 52, w + 28, 104, 14); ctx.stroke();
   text(ctx, 'SWEEP!  click / S in the bright window', SHEET.buttonX, y - 30, 22, PALETTE.cream, 'center');
@@ -271,7 +271,7 @@ function drawLeftPanel(ctx, G) {
   const mode = BONSPIEL_MODES[G.modeIdx];
   ctx.fillStyle = 'rgba(255,209,102,0.14)'; rr(ctx, 30, 202, 300, 66, 10); ctx.fill();
   text(ctx, mode.name, 180, 224, 26, PALETTE.gold, 'center');
-  text(ctx, mode.blurb, 180, 250, 17, PALETTE.cream, 'center');
+  text(ctx, mode.blurb, 180, 250, 15, PALETTE.cream, 'center');
   // Rival card
   const rival = FESTIVAL_RIVALS[G.rivalIdx];
   text(ctx, 'RIVAL  (N = next)', 180, 292, 18, PALETTE.muted, 'center');
@@ -295,9 +295,9 @@ function drawRightPanel(ctx, G) {
   const mode = BONSPIEL_MODES[G.modeIdx];
   text(ctx, 'SCOREBOARD', 1100, 88, 26, PALETTE.cream, 'center');
   // End-by-end grid
-  const gx = 958, gy = 112, cw = 34;
+  const gx = 952, gy = 112, cw = 30;
   text(ctx, '', gx, gy, 18, PALETTE.muted, 'center');
-  for (let e = 0; e < mode.ends; e++) text(ctx, String(e + 1), gx + 52 + e * cw, gy, 18, PALETTE.muted, 'center');
+  for (let e = 0; e < mode.ends; e++) text(ctx, String(e + 1), gx + 72 + e * cw, gy, 18, PALETTE.muted, 'center');
   const rows = [['EMBER', 'ember', PALETTE.ember], ['CYAN', 'cyan', PALETTE.cyan]];
   rows.forEach(([label, team, col], r) => {
     const y = gy + 34 + r * 38;
@@ -305,7 +305,7 @@ function drawRightPanel(ctx, G) {
     for (let e = 0; e < mode.ends; e++) {
       const rec = G.endScores[e];
       const v = rec ? (rec.team === team ? rec.points : 0) : (e + 1 === G.end ? '·' : '');
-      text(ctx, String(v), gx + 52 + e * cw, y, 21, rec && rec.team === team ? PALETTE.gold : PALETTE.cream, 'center');
+      text(ctx, String(v), gx + 72 + e * cw, y, 21, rec && rec.team === team ? PALETTE.gold : PALETTE.cream, 'center');
     }
   });
   text(ctx, 'TOTAL   ' + G.score.ember + ' – ' + G.score.cyan, 1100, gy + 122, 30, PALETTE.gold, 'center');
